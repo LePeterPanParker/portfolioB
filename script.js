@@ -12,17 +12,17 @@ function hideLoading() {
 }
 
 function showError(message) {
-  const errorEl  = document.getElementById('error');
+  const errorEl = document.getElementById('error');
   const messageEl = document.getElementById('error-message');
-  errorEl.style.display  = 'block';
-  messageEl.textContent  = message;
+  errorEl.style.display = 'block';
+  messageEl.textContent = message;
 }
 
 function hideError() {
-  const errorEl  = document.getElementById('error');
+  const errorEl = document.getElementById('error');
   const messageEl = document.getElementById('error-message');
-  errorEl.style.display  = 'none';
-  messageEl.textContent  = '';
+  errorEl.style.display = 'none';
+  messageEl.textContent = '';
 }
 
 
@@ -35,52 +35,111 @@ async function fetchProducts() {
   }
   const data = await response.json();
   return data.products;
-}   
+}
 
-
-
-  //   1. Call fetch() with the URL above, using await
-  //   2. Check response.ok — fetch() does NOT throw on 404 or 500, only on
-  //      network failures. If response.ok is false, throw a new Error that
-  //      includes response.status in the message
-  //   3. Call .json() on the response to parse the body, using await again and store //      it in a local variable data
-  //   4. Return the resulting array products from the local variable data 
-
-
-// ── Task 2 – displayProducts ────────────────────────────────────────────────────
 
 function displayProducts(products) {
-//
-  // TODO: Render each product as a card inside the #product-list element.
-  //
-  // Steps:
-  //   1. Get the container element: document.getElementById('product-list')
-  //   2. Clear any existing content: container.innerHTML = ''
-  //   3. Loop over the products array using forEach
-  //   4. For each product, create a <div> element and set its className to   
-  //      'product-card'
-  //   5. Add the product's category and title to the card
-  //   6. Append each card to the container
+  const container = document.getElementById('product-list');
+
+
+  container.innerHTML = '';
+
+
+  products.forEach(product => {
+
+    const card = document.createElement('div');
+    card.className = 'product-card';
+
+
+    const category = document.createElement('span');
+    category.className = 'product-category';
+    category.textContent = product.category;
+
+    const title = document.createElement('h3');
+    title.textContent = product.title;
+
+    card.appendChild(category);
+    card.appendChild(title);
+
+
+    container.appendChild(card);
+  });
 }
 
 
-// ── Tasks 3–5 – loadProducts ────────────────────────────────────────────────────
+
 
 async function loadProducts() {
-  // TODO Task 3: call fetchProducts() and pass the result to displayProducts()
-  //
-  // TODO Task 4: wrap everything in a try/catch block.
-  //              In the catch block, call showError() with a friendly message —
-  //              do not show the raw error object to the product.
-  //
-  // TODO Task 5: call showLoading() before the try block.
-  //              Add a finally block that calls hideLoading().
+  showLoading();
+  try {
+
+
+
+    const products = await fetchProducts();
+    displayProducts(products);
+  } catch (error) {
+
+    console.error(error);
+    showError('Unable to load products. Please check your connection and try again.');
+  } finally {
+
+    hideLoading();
+  }
+}
+
+loadProducts();
+
+document.getElementById('refresh-btn').addEventListener('click', loadProducts);
+
+async function fetchDog() {
+  const response = await fetch('https://dog.ceo/api/breeds/image/random');
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`);
+  }
+  return await response.json();
 }
 
 
-// ── Initialisation ───────────────────────────────────────────────────────────
+function displayDog(data) {
+  const output = document.getElementById('dog-output');
+  output.innerHTML = '';
 
-// TODO Task 3: call loadProducts() here so it runs when the page loads.
 
+  const breedSegment = data.message.split('/breeds/')[1].split('/')[0];
+
+  const parts = breedSegment.split('-');
+  const breedName = parts.reverse().join(' ');
+
+  const caption = document.createElement('h3');
+  caption.textContent = breedName;
+
+  const img = document.createElement('img');
+  img.src = data.message;
+  img.alt = `A ${breedName} dog`;
+  img.style.maxWidth = '100%';
+
+  output.appendChild(caption);
+  output.appendChild(img);
+}
+
+
+async function loadDog() {
+  const loading = document.getElementById('dog-loading');
+  const error = document.getElementById('dog-error');
+  loading.style.display = 'block';
+  error.textContent = '';
+  try {
+    const data = await fetchDog();
+    displayDog(data);
+  } catch (err) {
+    console.error(err);
+    error.textContent = 'Unable to load a dog right now. Please try again.';
+  } finally {
+    loading.style.display = 'none';
+  }
+}
+
+
+document.getElementById('dog-btn').addEventListener('click', loadDog);
 
 

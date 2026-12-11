@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product Directory</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
   <header class="site-header">
@@ -29,10 +31,14 @@
     <div id="product-list"></div>
 
     <div id="dog-section">
-      <!-- Task 6: your dog button and output go here -->
+      <button id="dog-btn">Fetch a dog</button>
+      <p id="dog-loading" style="display:none">Loading dog…</p>
+      <p id="dog-error"></p>
+      <div id="dog-output"></div>
     </div>
   </main>
 
   <script type="module" src="script.js"></script>
 </body>
+
 </html>
