@@ -34,12 +34,10 @@ async function fetchProducts() {
     throw new Error(`Request failed with status ${response.status}`);
   }
   const data = await response.json();
-  alert("Products fetched: " +  data.products.length);
-  console.log("Fetched products:", data.products);
-  
+  return data.products;
 }   
 
-fetchProducts();
+
 
   //   1. Call fetch() with the URL above, using await
   //   2. Check response.ok — fetch() does NOT throw on 404 or 500, only on
